@@ -1,3 +1,37 @@
+## Final Project: An application of Neurospectrum to understand how the brain processes unequal rewards
+
+Application of Neurospectrum to the OpenNeuro dataset: *An fMRI Dataset on Social Reward Processing and Decision Making in Younger and Older Adults* (Smith et al., 2024).
+
+Our main contributions to the original architecture are: 
+
+1. Spatial: Implemented higher-resolution wavelets and Dirac signal processing
+2. Latent Space Representation: Used eigenspectrum analysis to select the dimensionality of the autoencoder, and implemented task-based regularization via a new loss function for the autoencoder
+3. Geometric and topological descriptors: Added spectral entropy and Takens embedding as new descriptors 
+
+The code for our project can be found in the final_project directory. To reproduce our results, install requirements.txt and run the following notebooks in the order shown below. For convenience, the tables and figures used in our report are regenerated directly in the notebook 08_reproduce_report.ipynb. 
+
+```
+final_project/         
+├── process_ultimatum.ipynb           download ultimatum recordings
+├── process_sharedreward.ipynb        download shared reward recordings
+├── 01_dataset_setup.ipynb            combine recordings and split data
+├── 02_model_training.ipynb           examine eigenspectra and train autoencoders
+├── 03_downstream_evaluation.ipynb    preliminary examination of latent space
+├── 04_trajectory_descriptors.ipynb   compute descriptors and train classifier
+├── 05_latent_analysis.ipynb          examine structure of latent space
+├── 06_analysis.ipynb                 experiment with sensitivity to preprocessing
+├── 07_final_evaluation.ipynb         evaluate on held-out data
+├── kuramoto_full_pipeline.ipynb      evaluate on kuramoto simulation
+└── 08_reproduce_report.ipynb
+
+neurospectrum/                  
+trajectory_descriptors/
+scripts/                        
+tests/               
+legacy/                       
+data/                         
+```
+
 # Neurospectrum
 
 A geometric and topological deep learning framework for uncovering spatiotemporal
@@ -20,7 +54,6 @@ embeddings — which feed a downstream classifier or regressor.
  graph signal          scattering + attention        T-PHATE-regularized AE        descriptors            task
    X(t) ∈ R^N     →      S̃(X(t)) ∈ R^{N×C}      →        z(t) ∈ R^d          →   κ, PS, BC, RNN   →   ŷ
 ```
-
 ## Repository layout
 
 Two packages, deliberately separate:
